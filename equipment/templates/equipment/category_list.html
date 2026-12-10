@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>カテゴリ一覧</h1>
+<p><a href="{% url 'equipment:category_create' %}">＋カテゴリを登録</a></p>
+<table border="1" cellpadding="6">
+    <tr><th>カテゴリ名</th><th>操作</th></tr>
+    {% for category in categories %}
+    <tr>
+        <td>{{ category.name }}</td>
+        <td>
+            <a href="{% url 'equipment:category_update' category.pk %}">編集</a>
+            <a href="{% url 'equipment:category_delete' category.pk %}" style="color:red;">削除</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">カテゴリがまだありません。</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
